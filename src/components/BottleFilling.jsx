@@ -144,18 +144,18 @@ export default function BottleFilling() {
       {/* Header + Dynamic Step Status */}
       <div className="capsule-filling-heading relative z-20 text-center px-5 sm:px-8 mb-8 md:mb-10">
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#78966B] mb-3 font-medium">
-          Sealed with Care
+          Illustrative Product Sequence
         </p>
-        <h2 className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-none text-[#123D27] font-light">
-          Inside <span className="italic">RV Nutrifood 01</span>
+        <h2 className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-none text-[#123D27]">
+          A Closer Look at <span className="italic">Skin Radiance Collagen</span>
         </h2>
 
         {/* Dynamic Film Caption Indicator */}
         <div className="fill-step-indicator hidden md:flex relative h-7 mt-5 items-center justify-center text-[11px] uppercase tracking-[0.18em] text-[#292D28]/65">
-          <span className="fill-step-text fill-step-1 absolute">01 · Skin Radiance Collagen comes into view</span>
-          <span className="fill-step-text fill-step-2 absolute">02 · The lid opens for capsule filling</span>
-          <span className="fill-step-text fill-step-3 absolute">03 · Capsules are placed inside</span>
-          <span className="fill-step-text fill-step-4 absolute">04 · Sealed &amp; ready for your daily ritual</span>
+          <span className="fill-step-text fill-step-1 absolute">01 · The product comes into view</span>
+          <span className="fill-step-text fill-step-2 absolute">02 · Packaging opens for this visual sequence</span>
+          <span className="fill-step-text fill-step-3 absolute">03 · Capsule imagery is illustrative</span>
+          <span className="fill-step-text fill-step-4 absolute">04 · Orange-flavoured powder · 250 g</span>
         </div>
       </div>
 
@@ -194,7 +194,7 @@ export default function BottleFilling() {
       </div>
 
       <p className="md:hidden text-center text-xs uppercase tracking-[0.16em] text-[#292D28]/60 px-6 mt-2">
-        Capsules drop through the open product top, one by one.
+        Illustrative capsule animation. Skin Radiance Collagen is a powder supplement.
       </p>
     </section>
   );

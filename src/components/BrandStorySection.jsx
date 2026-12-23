@@ -7,18 +7,18 @@ import neemImg from '../assets/neem.jpg';
 const PILLARS = [
   {
     num: '01',
-    title: 'Key Ingredients',
-    text: 'The Skin Radiance Collagen formula lists marine collagen peptides, Vitamin C, Hyaluronic Acid, and Biotin.',
+    title: 'A clearly listed formula',
+    text: 'The current product information lists marine collagen peptides, Vitamin C, Hyaluronic Acid, and Biotin.',
   },
   {
     num: '02',
-    title: 'A Convenient Powder Format',
-    text: 'An orange-flavoured powder supplement presented in a 250 g tub.',
+    title: 'A convenient powder format',
+    text: 'Skin Radiance Collagen is an orange-flavoured powder presented in a 250 g tub.',
   },
   {
     num: '03',
-    title: 'Clear Product Information',
-    text: 'Straightforward ingredient descriptions and restrained packaging keep the product presentation focused.',
+    title: 'Product details, made clear',
+    text: 'Format, flavour, and pack size are shown alongside the listed ingredients. Details still awaiting confirmation are identified.',
   },
 ];
 
@@ -39,15 +39,15 @@ export default function BrandStorySection() {
             className="lg:col-span-5"
           >
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#78966B] font-medium mb-4">
-              Our Philosophy
+              Our Approach
             </p>
-            <h2 className="font-display text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[1.0] text-[#123D27] font-light">
-              Rooted in Nature.
+            <h2 className="font-display text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[1.0] text-[#123D27]">
+              Thoughtful Nutrition.
               <br />
-              <span className="italic">Made for Everyday Life.</span>
+              <span className="italic">Clear in Every Detail.</span>
             </h2>
             <p className="mt-6 text-base text-[#292D28]/76 leading-relaxed">
-              RV Nutrifoods pairs carefully presented formulas with clear product information and a nature-inspired visual identity.
+              RV Nutrifoods presents nutritional products with clear ingredient information and a considered, nature-inspired point of view.
             </p>
 
             <div className="mt-10 space-y-7 border-t border-[#123D27]/12 pt-8">
@@ -80,7 +80,7 @@ export default function BrandStorySection() {
             >
               <img
                 src={tulsiImg}
-                alt="Fresh Tulsi leaves study"
+                alt="Tulsi leaves, botanical study"
                 className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700"
               />
             </motion.div>
@@ -95,7 +95,7 @@ export default function BrandStorySection() {
               >
                 <img
                   src={gingerImg}
-                  alt="Organic ginger rhizome macro"
+                  alt="Ginger rhizome, botanical detail"
                   className="w-full h-full object-cover hover:scale-[1.04] transition-transform duration-700"
                 />
               </motion.div>
@@ -109,7 +109,7 @@ export default function BrandStorySection() {
               >
                 <img
                   src={neemImg}
-                  alt="Fresh Neem leaves macro"
+                  alt="Neem leaves, botanical detail"
                   className="w-full h-full object-cover hover:scale-[1.04] transition-transform duration-700"
                 />
               </motion.div>

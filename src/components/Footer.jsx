@@ -1,7 +1,18 @@
 import React from 'react';
 import rvLogo from '../assets/rv-logo.png';
 
-export default function Footer() {
+export default function Footer({
+  isProductPage = false,
+  onNavigateHome,
+  onSelectProduct,
+}) {
+  const handleHomeLink = (event, href) => {
+    if (isProductPage && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(href);
+    }
+  };
+
   return (
     <footer className="bg-[#F7F6F0] text-[#292D28] pt-16 sm:pt-20 pb-10 px-5 sm:px-8 md:px-10 lg:px-14">
       <div className="max-w-[1280px] mx-auto">
@@ -14,7 +25,7 @@ export default function Footer() {
               className="h-14 w-auto object-contain mb-6"
             />
             <p className="text-sm text-[#123D27]/75 max-w-[340px] leading-relaxed font-light">
-              Skin Radiance Collagen combines marine collagen peptides with Vitamin C, Hyaluronic Acid, and Biotin.
+              RV Nutrifoods presents nutritional products with clear ingredient details and straightforward product information.
             </p>
           </div>
 
@@ -24,11 +35,24 @@ export default function Footer() {
               Explore
             </p>
             <ul className="space-y-3 text-sm text-[#123D27]/80">
-              <li><a href="#hero" className="hover:text-[#B99A54] transition-colors">Home</a></li>
-              <li><a href="#ingredients" className="hover:text-[#B99A54] transition-colors">Our Ingredients</a></li>
-              <li><a href="#collection" className="hover:text-[#B99A54] transition-colors">Collection</a></li>
-              <li><a href="#product-detail" className="hover:text-[#B99A54] transition-colors">Skin Radiance Collagen</a></li>
-              <li><a href="#story" className="hover:text-[#B99A54] transition-colors">Our Story</a></li>
+              <li><a href={isProductPage ? '/#hero' : '#hero'} onClick={(event) => handleHomeLink(event, '#hero')} className="hover:text-[#B99A54] transition-colors">Home</a></li>
+              <li><a href={isProductPage ? '/#ingredients' : '#ingredients'} onClick={(event) => handleHomeLink(event, '#ingredients')} className="hover:text-[#B99A54] transition-colors">Botanical Profiles</a></li>
+              <li><a href={isProductPage ? '/#collection' : '#collection'} onClick={(event) => handleHomeLink(event, '#collection')} className="hover:text-[#B99A54] transition-colors">Shop</a></li>
+              <li>
+                <a
+                  href="/products/rv-nutrifood-01"
+                  onClick={(event) => {
+                    if (onSelectProduct) {
+                      event.preventDefault();
+                      onSelectProduct('rv-nutrifood-01');
+                    }
+                  }}
+                  className="hover:text-[#B99A54] transition-colors"
+                >
+                  Skin Radiance Collagen
+                </a>
+              </li>
+              <li><a href={isProductPage ? '/#story' : '#story'} onClick={(event) => handleHomeLink(event, '#story')} className="hover:text-[#B99A54] transition-colors">Our Story</a></li>
             </ul>
           </div>
 
@@ -51,14 +75,14 @@ export default function Footer() {
               Product Information
             </p>
             <p className="text-xs text-[#123D27]/70 leading-relaxed">
-              Product information and pricing are presented for preview purposes and may change before launch.
+              Product availability, specifications, and pricing will be confirmed before launch.
             </p>
           </div>
         </div>
 
         {/* Bottom Copyright Row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#292D28]/55">
-          <p>&copy; {new Date().getFullYear()} RV Nutrifood. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} RV Nutrifoods. All rights reserved.</p>
           <p className="uppercase tracking-[0.16em]">Collagen Powder Supplement</p>
         </div>
       </div>

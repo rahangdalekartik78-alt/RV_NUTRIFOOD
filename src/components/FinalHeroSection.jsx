@@ -22,10 +22,10 @@ export default function FinalHeroSection({ onDiscover }) {
           className="relative z-20 max-w-[780px]"
         >
           <p className="text-[11px] uppercase tracking-[0.24em] text-[#78966B] font-medium mb-4">
-            Skin Radiance Collagen · 250 g
+            RV NUTRIFOODS · SKIN RADIANCE COLLAGEN
           </p>
-          <h2 className="font-display text-[clamp(2.35rem,5vw,4.5rem)] leading-[1.02] text-[#123D27] font-light">
-            A Thoughtful Addition to Your <span className="italic">Daily Routine.</span>
+          <h2 className="font-display text-[clamp(2.35rem,5vw,4.5rem)] leading-[1.02] text-[#123D27]">
+            Marine Collagen, <span className="italic">Thoughtfully Presented.</span>
           </h2>
         </motion.div>
 
@@ -121,7 +121,7 @@ export default function FinalHeroSection({ onDiscover }) {
           onClick={onDiscover}
           className="relative z-20 group inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-full bg-[#123D27] text-[#F7F6F0] text-[12px] uppercase tracking-[0.14em] font-medium hover:bg-[#0B2F1D] transition-all duration-300 shadow-[0_16px_38px_rgba(18,61,39,0.24)] cursor-pointer"
         >
-          Explore Skin Radiance Collagen
+          View Product Details
           <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>

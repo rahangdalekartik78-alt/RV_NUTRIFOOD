@@ -5,12 +5,14 @@ import rvLogo from '../assets/rv-logo.png';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#hero' },
-  { label: 'Our Ingredients', href: '#ingredients' },
-  { label: 'Collection', href: '#collection' },
+  { label: 'Botanical Profiles', href: '#ingredients' },
+  { label: 'Shop', href: '#collection' },
   { label: 'Our Story', href: '#story' },
 ];
 
 export default function Navbar({
+  isProductPage = false,
+  onNavigateHome,
   cartCount,
   onOpenCart,
   onOpenSearch,
@@ -43,20 +45,30 @@ export default function Navbar({
 
   const userInitial = user?.name ? user.name.trim().charAt(0).toUpperCase() : 'U';
   const userFirstName = user?.name ? user.name.trim().split(' ')[0] : 'Account';
+  const solidHeader = isProductPage || scrolled;
+
+  const handleHomeLink = (event, href) => {
+    setMobileOpen(false);
+    if (isProductPage && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(href);
+    }
+  };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-          scrolled
+        className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-500 ${
+          solidHeader
             ? 'bg-[#F7F6F0]/95 backdrop-blur-md border-[#123D27]/18 py-3 md:py-4 shadow-[0_6px_28px_rgba(18,61,39,0.06)]'
-            : 'bg-[#F7F6F0]/82 backdrop-blur-sm border-[#123D27]/12 py-4 md:py-5'
+            : 'border-transparent bg-transparent py-4 shadow-none md:py-5'
         }`}
       >
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 md:px-10 lg:px-10 flex items-center justify-between gap-4 lg:gap-6">
           {/* Left: Authentic RV NUTRIFOODS Logo */}
           <a
-            href="#hero"
+            href={isProductPage ? '/#hero' : '#hero'}
+            onClick={(event) => handleHomeLink(event, '#hero')}
             className="flex items-center shrink-0 group focus:outline-none"
             aria-label="RV Nutrifoods Home"
           >
@@ -74,7 +86,8 @@ export default function Navbar({
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={isProductPage ? `/${link.href}` : link.href}
+                onClick={(event) => handleHomeLink(event, link.href)}
                 className="relative text-[13px] tracking-[0.06em] uppercase text-[#292D28]/85 hover:text-[#123D27] transition-colors font-medium py-1 group"
               >
                 {link.label}
@@ -131,7 +144,7 @@ export default function Navbar({
                         }}
                         className="w-full flex items-center justify-between px-3 py-2.5 mt-1 rounded-xl text-xs text-[#292D28]/85 hover:bg-[#F3F0E7] transition-colors cursor-pointer"
                       >
-                        <span>Saved Bag</span>
+                        <span>Your Cart</span>
                         <span className="font-mono-tech text-[11px] text-[#78966B]">{cartCount}</span>
                       </button>
                       <button
@@ -143,7 +156,7 @@ export default function Navbar({
                         className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-[#6B2323] hover:bg-[#7A2E2E]/8 transition-colors cursor-pointer"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        <span>Sign Out</span>
+                        <span>Sign out</span>
                       </button>
                     </motion.div>
                   )}
@@ -185,7 +198,7 @@ export default function Navbar({
               onClick={onShopNow}
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#123D27] text-[#F7F6F0] text-[12px] tracking-[0.08em] uppercase font-medium hover:bg-[#0B2F1D] transition-all duration-300 shadow-[0_6px_20px_rgba(18,61,39,0.18)] hover:shadow-[0_8px_26px_rgba(18,61,39,0.28)] cursor-pointer"
             >
-              Shop Now
+              Shop Collagen
             </button>
 
             {/* Mobile Hamburger */}
@@ -215,8 +228,8 @@ export default function Navbar({
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  href={isProductPage ? `/${link.href}` : link.href}
+                  onClick={(event) => handleHomeLink(event, link.href)}
                   className="font-display text-3xl text-[#123D27] font-normal tracking-tight border-b border-[#123D27]/8 pb-3"
                 >
                   {link.label}
@@ -230,7 +243,7 @@ export default function Navbar({
                 }}
                 className="mt-2 w-full py-3.5 rounded-full bg-[#123D27] text-[#F7F6F0] text-xs uppercase tracking-[0.12em] font-medium cursor-pointer"
               >
-                Shop RV Nutrifood 01
+                Shop Skin Radiance Collagen
               </button>
 
               {user ? (
@@ -248,7 +261,7 @@ export default function Navbar({
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#7A2E2E]/25 text-xs text-[#6B2323] cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
-                    Sign Out
+                    Sign out
                   </button>
                 </div>
               ) : (
@@ -261,7 +274,7 @@ export default function Navbar({
                     }}
                     className="py-3 rounded-full border border-[#123D27]/28 text-[#123D27] text-xs uppercase tracking-[0.12em] font-medium cursor-pointer"
                   >
-                    Sign In
+                    Sign in
                   </button>
                   <button
                     type="button"
@@ -271,7 +284,7 @@ export default function Navbar({
                     }}
                     className="py-3 rounded-full bg-[#F3F0E7] border border-[#B99A54]/25 text-[#123D27] text-xs uppercase tracking-[0.12em] font-medium cursor-pointer"
                   >
-                    Sign Up
+                    Create Account
                   </button>
                 </div>
               )}

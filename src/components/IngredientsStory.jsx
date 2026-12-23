@@ -132,7 +132,7 @@ export default function IngredientsStory() {
         {/* Top subtle chapter eyebrow */}
         <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#123D27]/70">
           <span className="w-8 h-[1px] bg-[#123D27]/30" />
-          <span>Botanical Heritage</span>
+          <span>Botanical Profiles · Separate from Skin Radiance Collagen</span>
           <span className="w-8 h-[1px] bg-[#123D27]/30" />
         </div>
 
@@ -154,12 +154,6 @@ export default function IngredientsStory() {
                       className="w-full h-full object-cover"
                     />
                   )}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-2 rounded-full bg-[#F7F6F0]/80 backdrop-blur-md text-[10px] uppercase tracking-[0.14em] text-[#123D27]">
-                    <span className="font-mono-tech">{storyIndex(i)} / 04</span>
-                    <span className="italic font-display text-[13px] tracking-normal normal-case">
-                      {ing.botanicalName}
-                    </span>
-                  </div>
                 </div>
               ))}
             </div>
@@ -172,16 +166,17 @@ export default function IngredientsStory() {
                 key={ing.id}
                 className={`ing-copy-${i} absolute inset-x-0 will-change-transform pointer-events-none`}
               >
-                <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-[#78966B] font-medium mb-4">
-                  <span className="font-mono-tech px-2 py-0.5 rounded bg-[#123D27]/8 text-[#123D27]">
-                    {storyIndex(i)}
-                  </span>
-                  <span>{ing.originTag}</span>
+                <div className="mb-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#78966B]">
+                  {ing.originTag}
                 </div>
 
-                <h2 className="font-display text-[clamp(3.2rem,5.4vw,4.9rem)] leading-[0.95] text-[#123D27] font-light tracking-[-0.02em]">
+                <h2 className="font-display text-[clamp(3.6rem,6.2vw,5.4rem)] leading-[0.95] text-[#123D27] tracking-[-0.02em]">
                   {ing.name}
                 </h2>
+
+                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#292D28]/55">
+                  {ing.botanicalName}
+                </p>
 
                 <p className="font-display italic text-2xl lg:text-3xl text-[#292D28]/78 mt-3">
                   &ldquo;{ing.headline}&rdquo;
@@ -233,11 +228,14 @@ export default function IngredientsStory() {
       <div className="md:hidden py-20 px-5 space-y-12 bg-[#F7F6F0]">
         <div className="text-center mb-4">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#78966B] mb-2">
-            Botanical Heritage
+            Botanical Profiles
           </p>
-          <h2 className="font-display text-4xl text-[#123D27] font-light">
-            Exploring Traditional Botanicals
+          <h2 className="font-display text-4xl text-[#123D27]">
+            Four Plants, In Focus
           </h2>
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#292D28]/65">
+            These educational profiles are separate from the Skin Radiance Collagen formula.
+          </p>
         </div>
 
         {STORY_INGREDIENTS.map((ing, i) => (
@@ -262,13 +260,10 @@ export default function IngredientsStory() {
               )}
             </div>
             <div className="p-6">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#78966B] mb-2">
-                <span className="font-mono-tech">{storyIndex(i)} / 04</span>
-                <span className="italic font-display text-sm normal-case text-[#123D27]/75">
-                  {ing.botanicalName}
-                </span>
+              <div className="mb-2 text-[10px] uppercase tracking-[0.16em] text-[#78966B]">
+                {ing.botanicalName}
               </div>
-              <h3 className="font-display text-4xl text-[#123D27] font-light">{ing.name}</h3>
+              <h3 className="font-display text-4xl text-[#123D27]">{ing.name}</h3>
               <p className="font-display italic text-xl text-[#292D28]/75 mt-1">
                 &ldquo;{ing.headline}&rdquo;
               </p>

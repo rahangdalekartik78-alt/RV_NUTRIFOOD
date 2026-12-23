@@ -172,7 +172,7 @@ export default function AuthModal({
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label={mode === 'signup' ? 'Create RV Nutrifood Account' : 'Sign In to RV Nutrifood'}
+            aria-label={mode === 'signup' ? 'Create an RV Nutrifoods account' : 'Sign in to RV Nutrifoods'}
             className="relative w-full max-w-[900px] rounded-[2rem] bg-[#F7F6F0] shadow-[0_36px_100px_rgba(11,47,29,0.34)] border border-[#123D27]/12 overflow-hidden grid grid-cols-1 md:grid-cols-12 my-auto"
           >
             {/* Close button */}
@@ -212,13 +212,13 @@ export default function AuthModal({
 
               <div className="relative z-10 space-y-4">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-[#DFBC6E] font-medium">
-                  Member Access
+                  Account Preview
                 </p>
-                <h3 className="font-display text-3xl leading-[1.08] font-light text-[#F7F6F0]">
-                  A calmer daily ritual, <span className="italic text-[#DCE6D6]">tailored to you.</span>
+                <h3 className="font-display text-3xl leading-[1.08] text-[#F7F6F0]">
+                  A simple way to <span className="italic text-[#DCE6D6]">preview account access.</span>
                 </h3>
                 <p className="text-xs text-[#DCE6D6]/75 leading-relaxed font-light">
-                  Save your RV Nutrifood 01 bag, manage your preferences, and explore our botanical formula seamlessly.
+                  Demo account details are stored in this browser. No live account service is connected.
                 </p>
               </div>
             </div>
@@ -252,13 +252,13 @@ export default function AuthModal({
               </div>
 
               <div className="mb-6">
-                <h2 className="font-display text-3xl sm:text-4xl text-[#123D27] font-light leading-tight">
-                  {mode === 'signup' ? 'Create your account' : 'Welcome back'}
+                <h2 className="font-display text-3xl sm:text-4xl text-[#123D27] leading-tight">
+                  {mode === 'signup' ? 'Create a demo account' : 'Sign in to your account'}
                 </h2>
                 <p className="text-sm text-[#292D28]/68 mt-1.5 font-light">
                   {mode === 'signup'
-                    ? 'Join RV Nutrifood to preview member features.'
-                    : 'Sign in with your email and password to continue.'}
+                    ? 'Use a local demo account to preview the sign-up flow.'
+                    : 'Enter the details for an account created in this browser.'}
                 </p>
               </div>
 
@@ -283,14 +283,14 @@ export default function AuthModal({
                       htmlFor="auth-name"
                       className="block text-[10px] uppercase tracking-[0.16em] text-[#292D28]/65 font-medium mb-1.5"
                     >
-                      Full Name
+                      Your Name
                     </label>
                     <input
                       id="auth-name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Aarav Patel"
+                      placeholder="Enter your name"
                       autoComplete="name"
                       className="w-full px-4 py-3 rounded-2xl bg-[#F7F6F0] border border-[#B99A54]/22 text-sm text-[#292D28] placeholder:text-[#292D28]/35 focus:outline-none focus:border-[#B99A54]/65 focus:bg-[#FBFAF6] transition-colors"
                     />
@@ -309,7 +309,7 @@ export default function AuthModal({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="name@example.com"
                     autoComplete="email"
                     className="w-full px-4 py-3 rounded-2xl bg-[#F7F6F0] border border-[#B99A54]/22 text-sm text-[#292D28] placeholder:text-[#292D28]/35 focus:outline-none focus:border-[#B99A54]/65 focus:bg-[#FBFAF6] transition-colors"
                   />
@@ -328,7 +328,7 @@ export default function AuthModal({
                         type="button"
                         onClick={() =>
                           setInfo(
-                            'Prototype mode: accounts are saved locally in your browser. Create a new account via Sign Up if you forgot your password.'
+                            'Password reset is not available in this prototype. Demo accounts are stored locally in this browser.'
                           )
                         }
                         className="text-[11px] text-[#78966B] hover:text-[#123D27] transition-colors cursor-pointer"
@@ -416,7 +416,7 @@ export default function AuthModal({
                   </>
                 ) : (
                   <>
-                    New to RV Nutrifood?{' '}
+                    New to RV Nutrifoods?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('signup')}
@@ -429,7 +429,7 @@ export default function AuthModal({
               </p>
 
               <p className="mt-4 pt-4 border-t border-[#123D27]/10 text-[10px] text-[#292D28]/48 text-center leading-relaxed">
-                Frontend prototype only: demo accounts are stored locally in your browser with no live backend server.
+                Demo only: account information is stored in this browser; no live account service is connected.
               </p>
             </div>
           </motion.div>

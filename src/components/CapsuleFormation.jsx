@@ -85,10 +85,10 @@ export default function CapsuleFormation() {
       {/* Eyebrow & Heading */}
       <div className="relative z-20 text-center px-6 mb-12 md:mb-16">
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#78966B] mb-3 font-medium">
-          Capsule Formation
+          Illustrative Capsule Study
         </p>
-        <h2 className="font-display text-[clamp(2.5rem,5vw,4.3rem)] leading-none text-[#123D27] font-light">
-          Crafted Into <span className="italic">Every Capsule.</span>
+        <h2 className="font-display text-[clamp(2.5rem,5vw,4.3rem)] leading-none text-[#123D27]">
+          A Closer Look at <span className="italic">Capsule Design.</span>
         </h2>
       </div>
 
@@ -128,7 +128,7 @@ export default function CapsuleFormation() {
       {/* Caption */}
       <div className="cap-caption relative z-20 text-center max-w-[520px] px-6 mt-10">
         <p className="text-sm sm:text-base text-[#292D28]/74 leading-relaxed font-light">
-          A macro look at translucent capsules filled with a finely milled botanical blend.
+          This capsule animation is illustrative. Skin Radiance Collagen is an orange-flavoured powder, not a capsule product.
         </p>
       </div>
     </section>

@@ -95,10 +95,10 @@ export default function BotanicalFusion() {
       {/* Heading */}
       <div className="fusion-title relative z-20 text-center px-6 mb-10 md:mb-0 md:absolute md:top-20">
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#78966B] mb-3 font-medium">
-          Botanical Heritage
+          Botanical Profiles
         </p>
-        <h2 className="font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-none text-[#123D27] font-light">
-          A Closer Look at <span className="italic">Nature’s Botanicals.</span>
+        <h2 className="font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-none text-[#123D27]">
+          Four Plants, <span className="italic">In Focus.</span>
         </h2>
       </div>
 
@@ -176,19 +176,19 @@ export default function BotanicalFusion() {
             }}
           />
           <p className="relative z-10 font-mono-tech text-[9px] uppercase tracking-[0.2em] text-[#DFBC6E]">
-            Blend 01
-          </p>
-          <p className="relative z-10 font-display text-2xl sm:text-3xl text-[#F7F6F0] leading-none mt-1">
             Botanical Study
           </p>
+          <p className="relative z-10 font-display text-2xl sm:text-3xl text-[#F7F6F0] leading-none mt-1">
+            Four Plants
+          </p>
           <p className="relative z-10 text-[9px] uppercase tracking-[0.14em] text-[#DCE6D6]/85 mt-1.5 px-3">
-            4 Featured Plants
+            For Context
           </p>
         </div>
       </div>
 
       <p className="relative z-10 mt-8 md:mt-2 text-center text-xs uppercase tracking-[0.18em] text-[#292D28]/55 px-6">
-        Explore four familiar plants and their distinct botanical identities.
+        These botanical profiles are for context and are separate from the Skin Radiance Collagen formula.
       </p>
     </section>
   );

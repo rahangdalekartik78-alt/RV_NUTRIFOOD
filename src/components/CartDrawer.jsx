@@ -37,17 +37,17 @@ export default function CartDrawer({
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-modal="true"
-            aria-label="Shopping Bag"
+            aria-label="Shopping Cart"
             className="fixed top-0 right-0 bottom-0 z-[75] w-full max-w-[440px] bg-[#F7F6F0] shadow-[-20px_0_60px_rgba(11,47,29,0.16)] flex flex-col"
           >
             {/* Header */}
             <div className="px-6 py-5 border-b border-[#123D27]/12 flex items-center justify-between">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#78966B] font-medium">
-                  Your Bag
+                  Shopping Cart
                 </p>
                 <h2 className="font-display text-2xl text-[#123D27] leading-tight">
-                  RV Nutrifood Selection ({totalCount})
+                  Your Cart ({totalCount})
                 </h2>
               </div>
               <button
@@ -68,17 +68,17 @@ export default function CartDrawer({
                     <BottleVisual size="sm" compact />
                   </div>
                   <p className="font-display text-2xl text-[#123D27] mb-2">
-                    Your bag is empty
+                    Your cart is empty
                   </p>
                   <p className="text-sm text-[#292D28]/65 max-w-[260px] mb-6 leading-relaxed">
-                    Add Skin Radiance Collagen from the collection to see it here.
+                    Add a product from the collection to see it here.
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
                     className="px-6 py-2.5 rounded-full border border-[#123D27]/30 text-xs uppercase tracking-[0.12em] text-[#123D27] hover:bg-[#123D27] hover:text-[#F7F6F0] transition-all cursor-pointer"
                   >
-                    Continue Exploring
+                    Continue Shopping
                   </button>
                 </div>
               ) : (
@@ -159,7 +159,7 @@ export default function CartDrawer({
                   </span>
                 </div>
                 <p className="text-[11px] text-[#292D28]/55 leading-relaxed">
-                  This is a checkout preview. Pricing can be edited in Product Details; no payment is processed.
+                  Demo checkout only. Prices are placeholders and no payment is processed.
                 </p>
                 {!user && (
                   <p className="text-[11px] text-[#123D27]/80">
@@ -172,7 +172,7 @@ export default function CartDrawer({
                       }}
                       className="underline underline-offset-2 font-medium hover:text-[#78966B] cursor-pointer"
                     >
-                      Sign In
+                      Sign in
                     </button>{' '}
                     or{' '}
                     <button
@@ -183,7 +183,7 @@ export default function CartDrawer({
                       }}
                       className="underline underline-offset-2 font-medium hover:text-[#78966B] cursor-pointer"
                     >
-                      Sign Up
+                      Create account
                     </button>
                   </p>
                 )}
@@ -196,7 +196,7 @@ export default function CartDrawer({
                     }}
                     className="w-full py-3.5 rounded-full bg-[#123D27] text-[#F7F6F0] text-xs uppercase tracking-[0.12em] font-medium hover:bg-[#0B2F1D] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    Complete Preview Checkout
+                    Complete Demo Checkout
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

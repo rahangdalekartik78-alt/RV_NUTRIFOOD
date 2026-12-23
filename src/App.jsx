@@ -1,14 +1,14 @@
-import React, { useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { PRODUCTS } from './data/products';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import IngredientsStory from './components/IngredientsStory';
-import BotanicalFusion from './components/BotanicalFusion';
 import CapsuleFormation from './components/CapsuleFormation';
 import BottleFilling from './components/BottleFilling';
 import CollectionSection from './components/CollectionSection';
-import ProductDetailSection from './components/ProductDetailSection';
+import ProductDetailPage from './components/ProductDetailPage';
 import BrandStorySection from './components/BrandStorySection';
 import FinalHeroSection from './components/FinalHeroSection';
 import Footer from './components/Footer';
@@ -17,6 +17,7 @@ import SearchOverlay from './components/SearchOverlay';
 import AuthModal from './components/AuthModal';
 
 const SESSION_KEY = 'rv_nutrifood_demo_session';
+const PRODUCT_PATH = /^\/products\/([^/]+)\/?$/;
 
 function loadInitialSession() {
   try {
@@ -30,16 +31,46 @@ function loadInitialSession() {
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login');
   const [user, setUser] = useState(loadInitialSession);
-  const [unitPrice, setUnitPrice] = useState('₹ —');
   const [toast, setToast] = useState(null);
 
+  const productMatch = pathname.match(PRODUCT_PATH);
+  const productId = productMatch ? decodeURIComponent(productMatch[1]) : null;
+  const activeProduct = PRODUCTS.find((product) => product.id === productId);
+  const isProductRoute = Boolean(productMatch);
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+      if (window.location.hash) {
+        requestAnimationFrame(() => {
+          document
+            .querySelector(window.location.hash)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = activeProduct
+      ? `${activeProduct.name} | RV Nutrifoods`
+      : isProductRoute
+        ? 'Product Not Found | RV Nutrifoods'
+        : 'RV Nutrifoods — Skin Radiance Collagen';
+  }, [activeProduct, isProductRoute]);
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -65,7 +96,7 @@ export default function App() {
           },
         ];
       });
-      showToast(`Added ${qty} × ${product.name} to your bag`);
+      showToast(`${qty} × ${product.name} added to your cart`);
     },
     [showToast]
   );
@@ -86,7 +117,7 @@ export default function App() {
 
   const handleClear = useCallback(() => {
     setCart([]);
-    showToast('Preview checkout complete. Thank you for exploring RV Nutrifood.');
+    showToast('Demo checkout complete. Thank you for exploring RV Nutrifoods.');
   }, [showToast]);
 
   const openAuth = useCallback((mode = 'login') => {
@@ -108,8 +139,8 @@ export default function App() {
       const firstName = sessionUser.name.split(' ')[0];
       showToast(
         action === 'signup'
-          ? `Account created — welcome, ${firstName}!`
-          : `Welcome back, ${firstName}!`
+          ? `Account created. Welcome, ${firstName}.`
+          : `Welcome back, ${firstName}.`
       );
     },
     [showToast]
@@ -123,7 +154,7 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
-    showToast('Signed out safely');
+    showToast('You have signed out.');
   }, [showToast]);
 
   const scrollTo = (id) => {
@@ -131,67 +162,101 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const navigateToProduct = useCallback((productOrId) => {
+    const productId =
+      typeof productOrId === 'string' ? productOrId : productOrId.id;
+    const nextPath = `/products/${encodeURIComponent(productId)}`;
+    window.history.pushState({}, '', nextPath);
+    setPathname(nextPath);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const navigateHome = useCallback((hash = '') => {
+    window.history.pushState({}, '', hash ? `/${hash}` : '/');
+    setPathname('/');
+    requestAnimationFrame(() => {
+      if (hash) {
+        document
+          .querySelector(hash)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    });
+  }, []);
+
   return (
     <div className="grain-overlay min-h-screen bg-[#F7F6F0] text-[#292D28]">
-      {/* Section 1: Minimal Sticky Navigation */}
       <Navbar
+        isProductPage={isProductRoute}
+        onNavigateHome={navigateHome}
         cartCount={totalItems}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
-        onShopNow={() => scrollTo('product-detail')}
+        onShopNow={() =>
+          isProductRoute ? navigateHome('#collection') : scrollTo('collection')
+        }
         user={user}
         onOpenAuth={openAuth}
         onLogout={handleLogout}
       />
 
-      <main>
-        {/* Section 2: Cinematic Hero */}
-        <HeroSection
-          onDiscover={() => scrollTo('product-detail')}
-          onExploreIngredients={() => scrollTo('ingredients')}
-        />
-
-        {/* Section 3: Pinned Four-Ingredient Story (Neem -> Tulsi -> Ginger -> Ashwagandha) */}
-        <IngredientsStory />
-
-        {/* Section 4: Four Herbs Coming Together (Botanical Fusion) */}
-        <BotanicalFusion />
-
-        {/* Section 5: Featured Ingredient Reveal */}
-        <CapsuleFormation />
-
-        {/* Section 6: Bottle filling sequence */}
-        <BottleFilling />
-
-        {/* Section 7: Product Collection (Form Nutrition reference) */}
-        <CollectionSection
-          unitPrice={unitPrice}
+      {activeProduct ? (
+        <ProductDetailPage
+          product={activeProduct}
           onAddToCart={handleAddToCart}
-          onViewDetail={() => scrollTo('product-detail')}
+          onBackToCollection={() => navigateHome('#collection')}
+          onSelectProduct={navigateToProduct}
         />
+      ) : isProductRoute ? (
+        <main className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#78966B]">
+            Product Not Found
+          </p>
+          <h1 className="mt-3 font-display text-4xl text-[#123D27]">
+            This product page is unavailable.
+          </h1>
+          <button
+            type="button"
+            onClick={() => navigateHome('#collection')}
+            className="mt-6 rounded-full bg-[#123D27] px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-[#F7F6F0]"
+          >
+            Back to Collection
+          </button>
+        </main>
+      ) : (
+        <main>
+          <HeroSection
+            onDiscover={() => navigateToProduct(PRODUCTS[0])}
+            onExploreIngredients={() => scrollTo('ingredients')}
+          />
 
-        {/* Section 8: Flagship Product Detail (RV Nutrifood 01) */}
-        <ProductDetailSection
-          unitPrice={unitPrice}
-          onChangeUnitPrice={setUnitPrice}
-          onAddToCart={handleAddToCart}
-        />
+          <IngredientsStory />
 
-        {/* Section 9: Editorial Brand Story */}
-        <BrandStorySection />
+          <CollectionSection
+            onAddToCart={handleAddToCart}
+            onViewDetail={navigateToProduct}
+          />
 
-        {/* Section 10: Final Product Hero */}
-        <FinalHeroSection onDiscover={() => scrollTo('product-detail')} />
-      </main>
+          <CapsuleFormation />
+          <BottleFilling />
+          <BrandStorySection />
+          <FinalHeroSection onDiscover={() => navigateToProduct(PRODUCTS[0])} />
+        </main>
+      )}
 
-      <Footer />
+      <Footer
+        isProductPage={isProductRoute}
+        onNavigateHome={navigateHome}
+        onSelectProduct={navigateToProduct}
+      />
 
       {/* Interactive Cart Drawer */}
       <CartDrawer
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
         items={cart}
-        unitPrice={unitPrice}
+        unitPrice=""
         onUpdateQty={handleUpdateQty}
         onRemove={handleRemove}
         onClear={handleClear}
@@ -211,10 +276,8 @@ export default function App() {
       <SearchOverlay
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onSelectProduct={(p) =>
-          scrollTo(p.isDemo ? 'collection' : 'product-detail')
-        }
-        onSelectIngredient={() => scrollTo('ingredients')}
+        onSelectProduct={navigateToProduct}
+        onSelectIngredient={() => navigateHome('#ingredients')}
       />
 
       {/* Subtle Toast Confirmation */}

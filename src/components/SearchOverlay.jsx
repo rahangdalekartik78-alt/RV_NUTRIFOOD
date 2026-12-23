@@ -53,7 +53,7 @@ export default function SearchOverlay({ isOpen, onClose, onSelectProduct, onSele
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Skin Radiance Collagen, marine peptides, Vitamin C, Biotin..."
+                placeholder="Search products, ingredients, or botanical names..."
                 className="flex-1 bg-transparent text-[#292D28] placeholder:text-[#292D28]/40 text-base focus:outline-none"
               />
               <button
@@ -72,7 +72,7 @@ export default function SearchOverlay({ isOpen, onClose, onSelectProduct, onSele
                   Products
                 </p>
                 {results.matchedProducts.length === 0 ? (
-                  <p className="text-sm text-[#292D28]/55">No matching products found.</p>
+                  <p className="text-sm text-[#292D28]/55">No products match your search.</p>
                 ) : (
                   <div className="space-y-2">
                     {results.matchedProducts.map((p) => (
@@ -98,10 +98,10 @@ export default function SearchOverlay({ isOpen, onClose, onSelectProduct, onSele
 
               <div>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-[#78966B] font-medium mb-3">
-                  Featured Botanicals
+                  Botanical Profiles
                 </p>
                 {results.matchedIngredients.length === 0 ? (
-                  <p className="text-sm text-[#292D28]/55">No matching botanicals found.</p>
+                  <p className="text-sm text-[#292D28]/55">No botanical profiles match your search.</p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {results.matchedIngredients.map((ing) => (
