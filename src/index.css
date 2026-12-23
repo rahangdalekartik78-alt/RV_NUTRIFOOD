@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F6F0;
+  --color-cream: #F7F6F0;
+  --color-forest: #123D27;
+  --color-forest-deep: #0B2F1D;
+  --color-botanical: #78966B;
+  --color-sage: #78966B;
+  --color-sage-mist: #F3F0E7;
+  --color-charcoal: #292D28;
+  --color-beige: #E2D6B6;
+  --color-gold: #B99A54;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F6F0;
+    color: #292D28;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F7F6F0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle editorial film grain */
+.grain-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(18, 61, 39, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Glass specular sweep for the bottle */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F0E7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0C1A1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B99A54;
+}
+
+/* Soft studio shadow under bottle */
+.bottle-ground-shadow {
+  background: radial-gradient(ellipse at center, rgba(11, 47, 29, 0.34) 0%, rgba(11, 47, 29, 0.14) 42%, rgba(11, 47, 29, 0) 74%);
+  filter: blur(8px);
+}
+
+.capsule-filling-section {
+  padding-block: 5rem;
+}
+
+@media (min-width: 768px) and (max-height: 700px) {
+  .capsule-filling-section {
+    padding-block: 6rem 0.5rem;
+  }
+
+  .capsule-filling-heading {
+    margin-bottom: 1rem;
+  }
+
+  .fill-step-indicator {
+    margin-top: 0.5rem;
+  }
+
+  .capsule-filling-stage {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .capsule-filling-bottle {
+    width: 135px;
+  }
+
+  .capsule-filling-stage .bottle-ground-shadow {
+    height: 12px;
+  }
+}
+
+.ingredient-step-number {
+  color: rgba(41, 45, 40, 0.35);
+}
+
+.ingredient-step-number[data-active="true"] {
+  color: #123D27;
+  font-weight: 600;
+}
+
+.ingredient-step-number:not([data-active="true"]):hover {
+  color: rgba(18, 61, 39, 0.7);
+}
+
+.ingredient-step-indicator {
+  height: 1rem;
+  background-color: rgba(18, 61, 39, 0.2);
+}
+
+.ingredient-step-indicator[data-active="true"] {
+  height: 2.5rem;
+  background-color: #123D27;
+}
+
+.ingredient-step-indicator:not([data-active="true"]):hover {
+  background-color: rgba(18, 61, 39, 0.5);
+}
+
+
+/* ---------------------------------------------------------
+   RV NUTRIFOOD — responsive refinement layer
+   Preserves the existing desktop design and motion system.
+---------------------------------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+html, body, #root {
+  width: 100%;
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Tablet and smaller laptops */
+@media (max-width: 1023px) {
+  section {
+    scroll-margin-top: 76px;
+  }
+
+  .bottle-ground-shadow {
+    max-width: 220px;
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* Keep all long editorial headings inside the viewport */
+  h1, h2, h3 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  /* Hero */
+  #hero {
+    min-height: auto;
+    min-height: 100svh;
+    padding-top: 104px;
+    padding-bottom: 62px;
+  }
+
+  #hero > div.relative.z-10 {
+    gap: 1.5rem;
+  }
+
+  #hero h1 {
+    font-size: clamp(2.55rem, 11vw, 4rem);
+    line-height: .99;
+    letter-spacing: -.035em;
+  }
+
+  #hero .hero-stagger p {
+    font-size: 15px;
+  }
+
+  #hero .bottle-ground-shadow {
+    width: 62%;
+    height: 20px;
+  }
+
+  /* Ingredient storytelling: mobile uses readable stacked panels,
+     rather than the desktop pinned scroll film. */
+  #ingredients .md\:hidden {
+    display: block;
+  }
+
+  #ingredients .hidden.md\:flex {
+    display: none;
+  }
+
+  /* Section rhythm */
+  #collection,
+  #product-detail,
+  #story {
+    scroll-margin-top: 72px;
+  }
+
+  /* Collection category controls remain usable on narrow screens */
+  #collection [class*="flex-wrap"] {
+    row-gap: .55rem;
+  }
+
+  #collection button {
+    min-height: 40px;
+  }
+
+  /* Avoid oversized card corners on compact screens */
+  #collection article {
+    border-radius: 1.35rem;
+  }
+
+  /* Product and editorial grids should not force horizontal overflow */
+  #product-detail,
+  #story,
+  footer {
+    overflow-wrap: anywhere;
+  }
+
+  /* Full-width action buttons are easier to tap */
+  #product-detail button,
+  #collection button,
+  #hero button {
+    min-height: 44px;
+  }
+
+  /* Toast stays within phone viewport */
+  .grain-overlay [class*="fixed bottom-6"] {
+    width: calc(100vw - 32px);
+    max-width: 440px;
+    justify-content: center;
+    text-align: center;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  /* Modal and drawer content must fit short phone screens */
+  [role="dialog"] {
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  #hero {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #hero h1 {
+    font-size: clamp(2.35rem, 10.5vw, 2.8rem);
+  }
+
+  #hero .hero-stagger.inline-flex {
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+
+  #collection {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #collection h2 {
+    font-size: 2.35rem;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 520px) and (max-width: 900px) {
+  #hero {
+    min-height: auto;
+    padding-top: 92px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Touch devices: don't rely on hover to reveal essential content */
+@media (hover: none) {
+  .group:hover {
+    transform: none;
+  }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
