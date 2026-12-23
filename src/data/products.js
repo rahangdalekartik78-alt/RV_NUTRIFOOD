@@ -54,7 +54,6 @@ export const CATEGORIES = [
   { id: 'collagen', label: 'Collagen' },
   { id: 'creatine', label: 'Creatine' },
   { id: 'featured', label: 'Featured' },
-  { id: 'demo', label: 'Preview' },
 ];
 
 export const PRODUCTS = [
@@ -135,27 +134,5 @@ export const PRODUCTS = [
       },
     ],
     bottleVariant: 'creatine',
-  },
-  {
-    id: 'demo-duo-pack',
-    name: 'Botanical Collection Set',
-    subtitle: 'Concept only · Availability unconfirmed',
-    categoryLabel: 'Concept preview',
-    category: 'demo',
-    categories: ['all', 'demo'],
-    price: null,
-    pricePlaceholder: 'Not available',
-    badge: 'Concept Preview',
-    isDemo: true,
-    imageAlt: 'No confirmed product image is available for this concept preview',
-    description:
-      'A concept for a future botanical collection. Product selection, formula, and availability have not been confirmed.',
-    ingredients: [],
-    features: [],
-    details: [
-      { label: 'Status', value: 'Concept Preview' },
-      { label: 'Note', value: 'Product details pending confirmation' },
-    ],
-    bottleVariant: 'duo',
   },
 ];

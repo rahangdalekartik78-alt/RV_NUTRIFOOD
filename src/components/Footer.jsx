@@ -4,6 +4,7 @@ import rvLogo from '../assets/rv-logo.png';
 export default function Footer({
   isProductPage = false,
   onNavigateHome,
+  onNavigateShop,
   onSelectProduct,
 }) {
   const handleHomeLink = (event, href) => {
@@ -37,7 +38,20 @@ export default function Footer({
             <ul className="space-y-3 text-sm text-[#123D27]/80">
               <li><a href={isProductPage ? '/#hero' : '#hero'} onClick={(event) => handleHomeLink(event, '#hero')} className="hover:text-[#B99A54] transition-colors">Home</a></li>
               <li><a href={isProductPage ? '/#ingredients' : '#ingredients'} onClick={(event) => handleHomeLink(event, '#ingredients')} className="hover:text-[#B99A54] transition-colors">Botanical Profiles</a></li>
-              <li><a href={isProductPage ? '/#collection' : '#collection'} onClick={(event) => handleHomeLink(event, '#collection')} className="hover:text-[#B99A54] transition-colors">Shop</a></li>
+              <li>
+                <a
+                  href="/shop"
+                  onClick={(event) => {
+                    if (onNavigateShop) {
+                      event.preventDefault();
+                      onNavigateShop();
+                    }
+                  }}
+                  className="hover:text-[#B99A54] transition-colors"
+                >
+                  Shop
+                </a>
+              </li>
               <li>
                 <a
                   href="/products/rv-nutrifood-01"

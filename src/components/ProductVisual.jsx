@@ -1,8 +1,13 @@
 import React from 'react';
 import BottleVisual from './BottleVisual';
-import creatineProduct from '../assets/creatine-monohydrate-tight.png';
+import { PRODUCT_IMAGES } from '../data/productImages';
 
-export default function ProductVisual({ product, size = 'md', className = '' }) {
+export default function ProductVisual({
+  product,
+  size = 'md',
+  className = '',
+  compact = false,
+}) {
   if (product.isDemo) {
     return (
       <div
@@ -20,16 +25,25 @@ export default function ProductVisual({ product, size = 'md', className = '' }) 
     );
   }
 
-  if (product.shopOnly) {
-    return (
-      <img
-        src={creatineProduct}
-        alt={product.imageAlt}
-        className={`max-h-full max-w-full object-contain drop-shadow-[0_16px_24px_rgba(12,45,28,0.18)] ${className}`}
-        draggable="false"
-      />
-    );
+  const productImage = PRODUCT_IMAGES[product.id];
+  if (!productImage) {
+    throw new Error(`No product image configured for "${product.id}".`);
   }
 
-  return <BottleVisual size={size} className={className} />;
+  if (product.id === 'rv-nutrifood-01') {
+    return <BottleVisual size={size} className={className} compact={compact} />;
+  }
+
+  const shadowClass = compact
+    ? 'drop-shadow-[0_3px_6px_rgba(12,45,28,0.12)]'
+    : 'drop-shadow-[0_16px_24px_rgba(12,45,28,0.18)]';
+
+  return (
+    <img
+      src={productImage}
+      alt={product.imageAlt}
+      className={`max-h-full max-w-full object-contain ${shadowClass} ${className}`}
+      draggable="false"
+    />
+  );
 }

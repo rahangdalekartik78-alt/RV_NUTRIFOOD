@@ -18,6 +18,7 @@ import AuthModal from './components/AuthModal';
 
 const SESSION_KEY = 'rv_nutrifood_demo_session';
 const PRODUCT_PATH = /^\/products\/([^/]+)\/?$/;
+const SHOP_PATH = /^\/shop\/?$/;
 
 function loadInitialSession() {
   try {
@@ -44,6 +45,7 @@ export default function App() {
   const productId = productMatch ? decodeURIComponent(productMatch[1]) : null;
   const activeProduct = PRODUCTS.find((product) => product.id === productId);
   const isProductRoute = Boolean(productMatch);
+  const isShopRoute = SHOP_PATH.test(pathname);
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
@@ -69,8 +71,10 @@ export default function App() {
       ? `${activeProduct.name} | RV Nutrifoods`
       : isProductRoute
         ? 'Product Not Found | RV Nutrifoods'
+        : isShopRoute
+          ? 'Shop Supplements | RV Nutrifoods'
         : 'RV Nutrifoods — Skin Radiance Collagen';
-  }, [activeProduct, isProductRoute]);
+  }, [activeProduct, isProductRoute, isShopRoute]);
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -171,6 +175,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const navigateToShop = useCallback(() => {
+    if (window.location.pathname !== '/shop') {
+      window.history.pushState({}, '', '/shop');
+    }
+    setPathname('/shop');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const navigateHome = useCallback((hash = '') => {
     window.history.pushState({}, '', hash ? `/${hash}` : '/');
     setPathname('/');
@@ -188,14 +200,14 @@ export default function App() {
   return (
     <div className="grain-overlay min-h-screen bg-[#F7F6F0] text-[#292D28]">
       <Navbar
-        isProductPage={isProductRoute}
+        isProductPage={isProductRoute || isShopRoute}
+        isShopPage={isShopRoute}
         onNavigateHome={navigateHome}
+        onNavigateShop={navigateToShop}
         cartCount={totalItems}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
-        onShopNow={() =>
-          isProductRoute ? navigateHome('#collection') : scrollTo('collection')
-        }
+        onShopNow={navigateToShop}
         user={user}
         onOpenAuth={openAuth}
         onLogout={handleLogout}
@@ -205,7 +217,7 @@ export default function App() {
         <ProductDetailPage
           product={activeProduct}
           onAddToCart={handleAddToCart}
-          onBackToCollection={() => navigateHome('#collection')}
+          onBackToCollection={navigateToShop}
           onSelectProduct={navigateToProduct}
         />
       ) : isProductRoute ? (
@@ -218,11 +230,19 @@ export default function App() {
           </h1>
           <button
             type="button"
-            onClick={() => navigateHome('#collection')}
+            onClick={navigateToShop}
             className="mt-6 rounded-full bg-[#123D27] px-6 py-3 text-xs font-medium uppercase tracking-[0.12em] text-[#F7F6F0]"
           >
             Back to Collection
           </button>
+        </main>
+      ) : isShopRoute ? (
+        <main>
+          <CollectionSection
+            onAddToCart={handleAddToCart}
+            onViewDetail={navigateToProduct}
+            headingLevel="h1"
+          />
         </main>
       ) : (
         <main>
@@ -246,8 +266,9 @@ export default function App() {
       )}
 
       <Footer
-        isProductPage={isProductRoute}
+        isProductPage={isProductRoute || isShopRoute}
         onNavigateHome={navigateHome}
+        onNavigateShop={navigateToShop}
         onSelectProduct={navigateToProduct}
       />
 

@@ -6,13 +6,15 @@ import rvLogo from '../assets/rv-logo.png';
 const NAV_LINKS = [
   { label: 'Home', href: '#hero' },
   { label: 'Botanical Profiles', href: '#ingredients' },
-  { label: 'Shop', href: '#collection' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Our Story', href: '#story' },
 ];
 
 export default function Navbar({
   isProductPage = false,
+  isShopPage = false,
   onNavigateHome,
+  onNavigateShop,
   cartCount,
   onOpenCart,
   onOpenSearch,
@@ -49,6 +51,15 @@ export default function Navbar({
 
   const handleHomeLink = (event, href) => {
     setMobileOpen(false);
+    if (href === '/shop') {
+      event.preventDefault();
+      if (isShopPage) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        onNavigateShop();
+      }
+      return;
+    }
     if (isProductPage && onNavigateHome) {
       event.preventDefault();
       onNavigateHome(href);
@@ -86,7 +97,7 @@ export default function Navbar({
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={isProductPage ? `/${link.href}` : link.href}
+                href={link.href === '/shop' ? link.href : isProductPage ? `/${link.href}` : link.href}
                 onClick={(event) => handleHomeLink(event, link.href)}
                 className="relative text-[13px] tracking-[0.06em] uppercase text-[#292D28]/85 hover:text-[#123D27] transition-colors font-medium py-1 group"
               >
@@ -198,7 +209,7 @@ export default function Navbar({
               onClick={onShopNow}
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#123D27] text-[#F7F6F0] text-[12px] tracking-[0.08em] uppercase font-medium hover:bg-[#0B2F1D] transition-all duration-300 shadow-[0_6px_20px_rgba(18,61,39,0.18)] hover:shadow-[0_8px_26px_rgba(18,61,39,0.28)] cursor-pointer"
             >
-              Shop Collagen
+              Shop Products
             </button>
 
             {/* Mobile Hamburger */}
@@ -228,7 +239,7 @@ export default function Navbar({
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={isProductPage ? `/${link.href}` : link.href}
+                  href={link.href === '/shop' ? link.href : isProductPage ? `/${link.href}` : link.href}
                   onClick={(event) => handleHomeLink(event, link.href)}
                   className="font-display text-3xl text-[#123D27] font-normal tracking-tight border-b border-[#123D27]/8 pb-3"
                 >
@@ -243,7 +254,7 @@ export default function Navbar({
                 }}
                 className="mt-2 w-full py-3.5 rounded-full bg-[#123D27] text-[#F7F6F0] text-xs uppercase tracking-[0.12em] font-medium cursor-pointer"
               >
-                Shop Skin Radiance Collagen
+                Shop Collection
               </button>
 
               {user ? (

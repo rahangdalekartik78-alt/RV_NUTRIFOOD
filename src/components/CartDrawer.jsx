@@ -1,7 +1,17 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
+import { PRODUCTS } from '../data/products';
 import BottleVisual from './BottleVisual';
+import ProductVisual from './ProductVisual';
+
+function getCartProduct(productId) {
+  const product = PRODUCTS.find((item) => item.id === productId);
+  if (!product) {
+    throw new Error(`No product found for cart item "${productId}".`);
+  }
+  return product;
+}
 
 export default function CartDrawer({
   isOpen,
@@ -83,66 +93,69 @@ export default function CartDrawer({
                 </div>
               ) : (
                 <ul className="space-y-5">
-                  {items.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex gap-4 pb-5 border-b border-[#123D27]/10"
-                    >
-                      <div className="w-20 h-24 rounded-xl bg-[#F3F0E7] border border-[#B99A54]/15 flex items-center justify-center shrink-0 p-2">
-                        <BottleVisual size="xs" compact />
-                      </div>
-                      <div className="flex-1 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-display text-xl text-[#123D27] leading-snug">
-                              {item.name}
-                            </h3>
-                            <button
-                              type="button"
-                              onClick={() => onRemove(item.id)}
-                              aria-label={`Remove ${item.name}`}
-                              className="p-1 text-[#292D28]/45 hover:text-[#123D27] transition-colors cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <p className="text-xs text-[#292D28]/60 mt-0.5">
-                            {item.subtitle || 'Collagen Powder Supplement'}
-                          </p>
+                  {items.map((item) => {
+                    const product = getCartProduct(item.id);
+                    return (
+                      <li
+                        key={item.id}
+                        className="flex gap-4 pb-5 border-b border-[#123D27]/10"
+                      >
+                        <div className="w-20 h-24 rounded-xl bg-[#F3F0E7] border border-[#B99A54]/15 flex items-center justify-center shrink-0 p-2">
+                          <ProductVisual product={product} size="xs" compact />
                         </div>
+                        <div className="flex-1 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="font-display text-xl text-[#123D27] leading-snug">
+                                {item.name}
+                              </h3>
+                              <button
+                                type="button"
+                                onClick={() => onRemove(item.id)}
+                                aria-label={`Remove ${item.name}`}
+                                className="p-1 text-[#292D28]/45 hover:text-[#123D27] transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                            <p className="text-xs text-[#292D28]/60 mt-0.5">
+                              {item.subtitle || 'Collagen Powder Supplement'}
+                            </p>
+                          </div>
 
-                        <div className="flex items-center justify-between mt-3">
-                          <div className="inline-flex items-center gap-3 rounded-full border border-[#B99A54]/25 bg-[#F3F0E7] px-2.5 py-1">
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQty(item.id, item.quantity - 1)}
-                              aria-label="Decrease quantity"
-                              className="p-0.5 text-[#123D27] hover:opacity-70 cursor-pointer"
-                            >
-                              <Minus className="w-3.5 h-3.5" />
-                            </button>
-                            <span className="text-xs font-medium w-4 text-center">
-                              {item.quantity}
+                          <div className="flex items-center justify-between mt-3">
+                            <div className="inline-flex items-center gap-3 rounded-full border border-[#B99A54]/25 bg-[#F3F0E7] px-2.5 py-1">
+                              <button
+                                type="button"
+                                onClick={() => onUpdateQty(item.id, item.quantity - 1)}
+                                aria-label="Decrease quantity"
+                                className="p-0.5 text-[#123D27] hover:opacity-70 cursor-pointer"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="text-xs font-medium w-4 text-center">
+                                {item.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => onUpdateQty(item.id, item.quantity + 1)}
+                                aria-label="Increase quantity"
+                                className="p-0.5 text-[#123D27] hover:opacity-70 cursor-pointer"
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
+                            <span className="text-xs font-mono-tech text-[#292D28]/75">
+                              {hasNumericPrice
+                                ? `₹${(parsedPrice * item.quantity).toFixed(2)}`
+                                : unitPrice || 'Price to be announced'}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() => onUpdateQty(item.id, item.quantity + 1)}
-                              aria-label="Increase quantity"
-                              className="p-0.5 text-[#123D27] hover:opacity-70 cursor-pointer"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                            </button>
                           </div>
-
-                          <span className="text-xs font-mono-tech text-[#292D28]/75">
-                            {hasNumericPrice
-                              ? `₹${(parsedPrice * item.quantity).toFixed(2)}`
-                              : unitPrice || 'Price to be announced'}
-                          </span>
                         </div>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>

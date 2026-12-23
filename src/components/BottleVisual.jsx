@@ -1,5 +1,7 @@
 import React from 'react';
-import collagenProduct from '../assets/collagen-skin-radiance-tight.png';
+import { PRODUCT_IMAGES } from '../data/productImages';
+
+const collagenProduct = PRODUCT_IMAGES['rv-nutrifood-01'];
 
 const BottleVisual = React.forwardRef(function BottleVisual(
   { size = 'lg', className = '', compact = false },

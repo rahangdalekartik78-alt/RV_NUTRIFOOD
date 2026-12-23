@@ -4,11 +4,17 @@ import { ArrowRight, Check, Plus } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/products';
 import ProductVisual from './ProductVisual';
 
-export default function CollectionSection({ onAddToCart, onViewDetail }) {
+export default function CollectionSection({
+  onAddToCart,
+  onViewDetail,
+  headingLevel = 'h2',
+}) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [justAddedId, setJustAddedId] = useState(null);
+  const SectionHeading = headingLevel;
+  const productsWithFeaturedRepeat = [...PRODUCTS, PRODUCTS[0]];
 
-  const filtered = PRODUCTS.filter((product) =>
+  const filtered = productsWithFeaturedRepeat.filter((product) =>
     product.categories.includes(activeCategory)
   );
 
@@ -30,9 +36,9 @@ export default function CollectionSection({ onAddToCart, onViewDetail }) {
             <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#78966B]">
               The RV Collection
             </p>
-            <h2 className="font-display text-[clamp(2.5rem,4.8vw,4.1rem)] leading-[0.98] text-[#123D27]">
+            <SectionHeading className="font-display text-[clamp(2.5rem,4.8vw,4.1rem)] leading-[0.98] text-[#123D27]">
               Thoughtfully Crafted Nutrition.
-            </h2>
+            </SectionHeading>
             <p className="mt-3 text-base font-light leading-relaxed text-[#292D28]/72">
               Explore our thoughtfully developed nutritional supplements, created to complement your everyday wellness routine.
             </p>
@@ -62,13 +68,13 @@ export default function CollectionSection({ onAddToCart, onViewDetail }) {
 
         <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           <AnimatePresence mode="popLayout">
-            {filtered.map((product) => {
+            {filtered.map((product, index) => {
               const added = justAddedId === product.id;
               const canPurchase = !product.isDemo && !product.shopOnly;
 
               return (
                 <motion.article
-                  key={product.id}
+                  key={`${product.id}-${index}`}
                   layout
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}

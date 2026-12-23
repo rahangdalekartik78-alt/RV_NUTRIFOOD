@@ -2,9 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CapsuleGraphic from './CapsuleGraphic';
-import collagenProduct from '../assets/collagen-skin-radiance-tight.png';
+import { PRODUCT_IMAGES } from '../data/productImages';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const collagenProduct = PRODUCT_IMAGES['rv-nutrifood-01'];
 
 function CapsuleBottleVisual() {
   return (
