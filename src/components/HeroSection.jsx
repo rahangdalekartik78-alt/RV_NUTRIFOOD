@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import BottleVisual from './BottleVisual';
 import heroLeaves from '../assets/hero-leaves.jpg';
@@ -133,16 +133,6 @@ export default function HeroSection({ onDiscover, onExploreIngredients }) {
             </button>
           </div>
 
-          <div className="hero-stagger mt-11 pt-7 border-t border-[#123D27]/12 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-[#292D28]/65">
-            {['Marine Collagen', 'Vitamin C', 'Hyaluronic Acid', 'Biotin'].map((ingredient, i) => (
-              <span key={ingredient} className="inline-flex items-center gap-2">
-                <span className="font-mono-tech text-[#78966B] text-[10px]">
-                  0{i + 1}
-                </span>
-                <span>{ingredient}</span>
-              </span>
-            ))}
-          </div>
         </div>
 
         <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2 relative py-4 lg:py-0">
@@ -170,20 +160,9 @@ export default function HeroSection({ onDiscover, onExploreIngredients }) {
             </motion.div>
 
             <div className="bottle-ground-shadow w-[68%] h-7 -mt-3 rounded-full" />
-            <p className="hero-stagger mt-3 max-w-[275px] text-center text-[9px] uppercase tracking-[0.14em] text-[#B99A54]">
-              Marine collagen powder · Orange flavour · 250 g
-            </p>
           </div>
         </div>
       </div>
-
-      <a
-        href="#ingredients"
-        className="hidden sm:flex items-center gap-2.5 absolute bottom-7 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.2em] text-[#123D27]/65 hover:text-[#123D27] transition-colors"
-      >
-        <span>Scroll to explore</span>
-        <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-      </a>
     </section>
   );
 }

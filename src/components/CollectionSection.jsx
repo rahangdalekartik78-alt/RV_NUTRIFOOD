@@ -77,18 +77,25 @@ export default function CollectionSection({ onAddToCart, onViewDetail }) {
                   className="group flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-[#E5DDCC] bg-[#FBFAF6] transition-all duration-500 hover:border-[#B99A54]/45 hover:shadow-[0_24px_60px_rgba(18,61,39,0.09)]"
                 >
                   <div className="relative flex aspect-[4/4.2] items-center justify-center overflow-hidden bg-[#F3F0E7] p-8">
+                    <button
+                      type="button"
+                      onClick={() => onViewDetail(product)}
+                      aria-label={`View ${product.name} product details`}
+                      className="absolute inset-0 z-0 flex cursor-pointer items-center justify-center p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#123D27]"
+                    >
+                      <div className="flex h-full w-full items-center justify-center transition-transform duration-700 ease-out group-hover:-translate-y-1">
+                        <ProductVisual
+                          product={product}
+                          size="md"
+                          className={product.shopOnly ? 'h-[300px]' : ''}
+                        />
+                      </div>
+                    </button>
                     {(product.isDemo || product.shopOnly) && (
                       <span className="absolute left-5 top-5 z-10 rounded-full bg-[#123D27] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#F7F6F0]">
                         {product.isDemo ? 'Concept Preview' : 'Shop Only'}
                       </span>
                     )}
-                    <div className="flex h-full w-full items-center justify-center transition-transform duration-700 ease-out group-hover:-translate-y-1">
-                      <ProductVisual
-                        product={product}
-                        size="md"
-                        className={product.shopOnly ? 'h-[300px]' : ''}
-                      />
-                    </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">

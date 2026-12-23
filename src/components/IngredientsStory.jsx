@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { INGREDIENTS } from '../data/products';
-import AshwagandhaArt from './AshwagandhaArt';
 import tulsiImg from '../assets/tulsi.jpg';
 import gingerImg from '../assets/ginger.jpg';
 import neemImg from '../assets/neem.jpg';
+import ashwagandhaImg from '../assets/ashwagandha-root.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +14,7 @@ const IMAGE_MAP = {
   tulsi: tulsiImg,
   ginger: gingerImg,
   neem: neemImg,
+  ashwagandha: ashwagandhaImg,
 };
 const STORY_INGREDIENTS = [
   ...INGREDIENTS.filter((ingredient) => ingredient.id === 'neem'),
@@ -129,13 +130,6 @@ export default function IngredientsStory() {
         className="hidden md:flex relative min-h-[100svh] w-full flex-col justify-center overflow-hidden transition-colors duration-700"
         style={{ backgroundColor: STORY_INGREDIENTS[0].bgColor }}
       >
-        {/* Top subtle chapter eyebrow */}
-        <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#123D27]/70">
-          <span className="w-8 h-[1px] bg-[#123D27]/30" />
-          <span>Botanical Profiles · Separate from Skin Radiance Collagen</span>
-          <span className="w-8 h-[1px] bg-[#123D27]/30" />
-        </div>
-
         <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14 grid grid-cols-12 items-center gap-8 lg:gap-12">
           {/* Left Visual Frame Stack */}
           <div className="col-span-6 lg:col-span-6 flex items-center justify-center">
@@ -145,15 +139,11 @@ export default function IngredientsStory() {
                   key={ing.id}
                   className={`ing-slide-${i} absolute inset-0 w-full h-full will-change-transform`}
                 >
-                  {ing.id === 'ashwagandha' ? (
-                    <AshwagandhaArt />
-                  ) : (
-                    <img
-                      src={IMAGE_MAP[ing.id]}
-                      alt={`${ing.name} (${ing.botanicalName}) macro photograph`}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
+                  <img
+                    src={IMAGE_MAP[ing.id]}
+                    alt={`${ing.name} (${ing.botanicalName}) botanical photograph`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
             </div>
@@ -233,9 +223,6 @@ export default function IngredientsStory() {
           <h2 className="font-display text-4xl text-[#123D27]">
             Four Plants, In Focus
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#292D28]/65">
-            These educational profiles are separate from the Skin Radiance Collagen formula.
-          </p>
         </div>
 
         {STORY_INGREDIENTS.map((ing, i) => (
@@ -249,15 +236,11 @@ export default function IngredientsStory() {
             style={{ backgroundColor: ing.bgColor }}
           >
             <div className="aspect-[4/3.6] w-full overflow-hidden">
-              {ing.id === 'ashwagandha' ? (
-                <AshwagandhaArt />
-              ) : (
-                <img
-                  src={IMAGE_MAP[ing.id]}
-                  alt={ing.name}
-                  className="w-full h-full object-cover"
-                />
-              )}
+              <img
+                src={IMAGE_MAP[ing.id]}
+                alt={`${ing.name} (${ing.botanicalName}) botanical photograph`}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="p-6">
               <div className="mb-2 text-[10px] uppercase tracking-[0.16em] text-[#78966B]">
